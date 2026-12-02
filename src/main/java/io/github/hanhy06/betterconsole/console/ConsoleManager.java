@@ -89,7 +89,7 @@ public final class ConsoleManager {
         while (running && server.isRunning() && !server.isStopped()) {
             try {
                 String command = reader.readLine("> ");
-                if (!command.isBlank()) server.handleConsoleInput(command, server.createCommandSourceStack());
+                if (!command.isBlank()) server.handleConsoleInput(command);
             } catch (EndOfFileException ignored) {
             } catch (UserInterruptException e) {
                 if (running) server.halt(false);
